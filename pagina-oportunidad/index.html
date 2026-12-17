@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurnoClaro · Página de oportunidad</title>
+<style>
+  :root{
+    --ink:#16191d;
+    --ink-2:#42484f;
+    --ink-3:#6b7177;
+    --line:#dfe3e7;
+    --line-2:#eef1f4;
+    --bg:#ffffff;
+    --bg-2:#f7f9fa;
+    --accent:#0f6e63;
+    --accent-soft:#e6f2f0;
+    --warn:#8a5a00;
+    --warn-soft:#fdf5e4;
+    --maxw:860px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-feature-settings:"kern" 1;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:56px 28px 96px}
+
+  header.masthead{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{font-size:33px;line-height:1.18;margin:0 0 12px;letter-spacing:-.018em;font-weight:700}
+  .meta{font-size:14px;color:var(--ink-3);margin:0}
+  .meta b{color:var(--ink-2);font-weight:600}
+
+  .callout{
+    background:var(--warn-soft);border:1px solid #f0e2bf;border-radius:8px;
+    padding:14px 18px;margin:26px 0 0;font-size:14.5px;color:var(--warn);
+  }
+  .callout b{color:#6d4700}
+
+  h2{
+    font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin:56px 0 6px;padding-top:26px;border-top:1px solid var(--line);
+  }
+  h2:first-of-type{border-top:0;padding-top:0}
+  h2 .num{color:var(--ink-3);margin-right:8px}
+  h3{font-size:19px;margin:30px 0 10px;letter-spacing:-.01em;font-weight:650}
+  h4{font-size:15px;margin:24px 0 6px;color:var(--ink-2);font-weight:650}
+  p{margin:0 0 14px}
+  .lede{font-size:17px;color:var(--ink-2);margin:0 0 26px}
+
+  table{border-collapse:collapse;width:100%;margin:18px 0 10px;font-size:14px}
+  caption{text-align:left;font-size:13px;color:var(--ink-3);padding-bottom:8px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+  thead th{
+    background:var(--bg-2);border-bottom:1.5px solid var(--line);
+    font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700;
+  }
+  tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  td.stage{font-weight:650;white-space:nowrap}
+  .tag{
+    display:inline-block;background:var(--accent-soft);color:var(--accent);
+    border-radius:4px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap;
+  }
+  .tag + .tag{margin-left:4px}
+
+  q,.quote{color:var(--ink);font-style:italic}
+  q:before{content:"\201C"}q:after{content:"\201D"}
+
+  .tree{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:8px;
+    padding:22px 24px;margin:20px 0;
+    font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:pre-wrap;color:var(--ink-2);
+  }
+  .tree b{color:var(--ink);font-weight:700}
+  .tree .op{color:var(--accent);font-weight:700}
+
+  .problem{
+    background:var(--accent-soft);border-left:4px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:22px 26px;margin:22px 0;
+  }
+  .problem p{margin:0;font-size:18px;line-height:1.55;font-weight:600;color:#0b3f39}
+
+  blockquote{
+    margin:18px 0;padding:2px 0 2px 20px;border-left:3px solid var(--line);
+    color:var(--ink-2);font-size:15.5px;
+  }
+  blockquote p:last-child{margin-bottom:0}
+
+  ol.reasons{margin:16px 0;padding-left:22px}
+  ol.reasons li{margin-bottom:14px}
+  ul.plain{margin:14px 0;padding-left:22px}
+  ul.plain li{margin-bottom:10px}
+
+  .prio{font-weight:700;text-align:center;white-space:nowrap}
+  .prio-1{color:var(--accent)}
+  .note{font-size:14px;color:var(--ink-3);margin-top:8px}
+
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+
+  @media (max-width:640px){
+    .wrap{padding:36px 18px 64px}
+    h1{font-size:27px}
+    table{font-size:13px}
+    th,td{padding:9px 8px}
+    td.stage{white-space:normal}
+  }
+  @media print{
+    @page{margin:16mm}
+    body{font-size:10.5pt}
+    .wrap{padding:0;max-width:none}
+    h2{margin-top:22pt;padding-top:10pt}
+    h2,h3{break-after:avoid}
+    table,.tree,.problem,blockquote{break-inside:avoid}
+    tr{break-inside:avoid}
+    .callout,.problem,.tree,thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    footer{break-before:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">TurnoClaro · PIM1 · Paso 5</p>
+  <h1>Por qué quedan vacías las horas de agenda, y qué hacer antes de mandar un recordatorio</h1>
+  <p class="meta"><b>Katherine Gutierrez</b> · Product Owner · Diciembre 2026 · Investigación del pedido de recordatorios</p>
+</header>
+
+<p class="lede">Cuatro entrevistas, doce hallazgos rastreables y una conclusión que no coincide con el pedido: en ningún caso la causa de la ausencia fue el olvido.</p>
+
+<div class="callout">
+  <b>Evidencia simulada.</b> Las cuatro entrevistas se hicieron con agentes-persona, no con personas reales. Nada de lo que sigue debería ejecutarse sin la validación de la sección 5.
+</div>
+
+<h2><span class="num">1</span> El recorrido, de los dos lados</h2>
+
+<h3>El paciente</h3>
+<table>
+  <thead>
+    <tr><th>Etapa</th><th>Qué hace</th><th>Qué siente</th><th>Dónde duele</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="stage">Pide el turno</td>
+      <td>Llama o va al mostrador. Le piden documento, teléfono y, opcionalmente, mail.</td>
+      <td>Resignación: <q>se me hizo bastante lejos, pero qué le va a hacer</q>.</td>
+      <td>Le dan fecha a seis semanas para algo que le molesta hoy.</td>
+      <td><span class="tag">H4</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Recibe el mail</td>
+      <td>Le llega la confirmación, si dejó mail.</td>
+      <td>Indiferencia.</td>
+      <td>No lo lee —<q>eso lo mira mi hija</q>— o no lo necesita porque ya lo agendó solo. En ninguno de los dos casos cumple función.</td>
+      <td><span class="tag">H5</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Espera</td>
+      <td>Pasan las semanas. El motivo de consulta sigue su curso.</td>
+      <td>Preocupación, y después alivio por otra vía.</td>
+      <td>El problema se agrava y se resuelve en una guardia. El turno pierde sentido antes de la fecha.</td>
+      <td><span class="tag">H4</span><span class="tag">H11</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Quiere avisar</td>
+      <td>Llama a la clínica.</td>
+      <td>Frustración, y culpa.</td>
+      <td>Tres llamadas, las tres ocupado. O directamente no llama: <q>me da fiaca y ansiedad</q>. No hay otro canal.</td>
+      <td><span class="tag">H2</span><span class="tag">H3</span></td>
+    </tr>
+    <tr>
+      <td class="stage">No va</td>
+      <td>No se presenta.</td>
+      <td>Culpa: <q>me da cosa pensar que ese lugar lo podía haber usado otra persona</q>.</td>
+      <td>Nadie lo contacta después. Para el sistema es un ausente igual que quien no avisó.</td>
+      <td><span class="tag">H1</span><span class="tag">H10</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>La recepción</h3>
+<table>
+  <thead>
+    <tr><th>Etapa</th><th>Qué hace</th><th>Qué siente</th><th>Dónde duele</th><th></th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="stage">Abre el día</td>
+      <td>Mira la agenda. Atiende mostrador y teléfono a la vez.</td>
+      <td>Tensión desde temprano: <q>entre las 8 y las 11 no para</q>.</td>
+      <td>Tres personas a la mañana y dos a la tarde, para unos 3.000 turnos al mes.</td>
+      <td><span class="tag">H2</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Recibe el aviso</td>
+      <td>Atiende al paciente que llama para avisar.</td>
+      <td>Impotencia.</td>
+      <td>Con menos de 24 h el botón Cancelar está apagado. <q>Lo anoté como pude y el turno quedó ahí.</q></td>
+      <td><span class="tag">H1</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Ve el hueco</td>
+      <td>Sabe que hay gente esperando esa hora.</td>
+      <td>Lástima: <q>la persona que estaba esperando se queda sin enterarse</q>.</td>
+      <td>La lista de espera está en un cuaderno de papel. Hay que llamar de a uno, justo cuando no da abasto.</td>
+      <td><span class="tag">H6</span><span class="tag">H7</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Intenta recuperar</td>
+      <td>Si hay un rato libre, llama.</td>
+      <td>Resignación: <q>es casi nunca</q>.</td>
+      <td>Recuperar la hora depende de que sobre tiempo, y nunca sobra.</td>
+      <td><span class="tag">H7</span><span class="tag">H12</span></td>
+    </tr>
+    <tr>
+      <td class="stage">Cierra el día</td>
+      <td>El sistema pasa a Ausente todo lo que siguió en Reservado.</td>
+      <td>Frustración acumulada.</td>
+      <td><q>Ahí están los que avisaron y los que de verdad no vinieron, todos mezclados.</q> Su trabajo de registrar el aviso no quedó en ningún lado.</td>
+      <td><span class="tag">H1</span><span class="tag">H9</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="num">2</span> Árbol de oportunidades</h2>
+
+<div class="tree"><b>Resultado deseado:</b> que una hora reservada que el paciente no va a usar
+se libere a tiempo y la use otra persona.
+
+  <b>Métrica principal:</b> % de turnos no utilizados que se reocupan.
+    Hoy: no se mide. La plataforma no registra la reocupación (FL-08).
+    Objetivo propuesto: medirlo en 1 sprint, llegar a 30 % en dos trimestres.
+
+  <b>Métrica de control:</b> % de turnos en Ausente que en realidad avisaron.
+    Hoy: desconocido (BUG-57, PA-05). Están dentro de los 2.800 del trimestre.
+    Objetivo propuesto: 0 % mal clasificados.
+
+├── <span class="op">O1</span> · Que el paciente pueda avisar sin depender del teléfono   (H1, H2, H3, H5 · 3 de 4)
+├── <span class="op">O2</span> · Que la hora liberada llegue a quien la está esperando     (H6, H7, H12 · 2 de 4)
+├── <span class="op">O3</span> · Que el turno se dé más cerca de cuando se necesita        (H4, H11 · 2 de 4)
+└── <span class="op">O4</span> · Que el reporte distinga al que avisó del que no vino      (H1, H8, H9 · 2 de 4)</div>
+
+<table>
+  <thead>
+    <tr><th>Oportunidad</th><th>Impacto</th><th>Frecuencia</th><th>Evidencia</th><th>Prioridad</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="stage">O1 · Avisar sin teléfono</td>
+      <td><b>Alto.</b> Sin esto la hora no se libera nunca a tiempo, y ninguna otra oportunidad tiene material sobre el cual operar.</td>
+      <td><b>Alta.</b> Cuatro avisos en un solo lunes, y solo los que lograron comunicarse.</td>
+      <td><b>Alta.</b> 3 de 4, por tres caminos distintos: línea saturada, línea ocupada, rechazo del canal.</td>
+      <td class="prio prio-1">1</td>
+    </tr>
+    <tr>
+      <td class="stage">O3 · Dar el turno más cerca</td>
+      <td><b>Alto.</b> Ataca la causa y no el síntoma: si el turno no se da a seis semanas, el motivo no se resuelve antes.</td>
+      <td><b>Media-alta.</b> Traumatología 24 % y clínica médica 23 %, contra kinesiología 12 %.</td>
+      <td><b>Alta.</b> 2 de 4 independientes: la profesional lo predijo, el paciente lo vivió.</td>
+      <td class="prio">2</td>
+    </tr>
+    <tr>
+      <td class="stage">O2 · Reasignar la hora liberada</td>
+      <td><b>Alto</b>, pero depende de O1: sin avisos tempranos hay muy pocas horas que reasignar.</td>
+      <td><b>Alta.</b> Hay demanda identificada y anotada todos los días.</td>
+      <td><b>Media.</b> El cuaderno lo describe una sola persona; la profesional no sabe que existe.</td>
+      <td class="prio">3</td>
+    </tr>
+    <tr>
+      <td class="stage">O4 · Separar avisó de no vino</td>
+      <td><b>Bajo por sí solo:</b> no recupera ninguna hora. Pero sin esto no se puede saber si lo demás funcionó.</td>
+      <td>—</td>
+      <td><b>Alta.</b> El bug está documentado y confirmado en operación.</td>
+      <td class="prio">Paso 0</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Por qué O3 antes que O2</h4>
+<p>O3 usa un parámetro que <b>ya existe</b> en el producto —la anticipación máxima, hoy un único valor por clínica— y no tiene costo por mensaje. O2 exige construir algo nuevo. A igual evidencia, primero lo que ya está.</p>
+
+<h4>Por qué O4 es paso 0 y no la última</h4>
+<p>Hoy el 18,9 % mezcla al menos tres comportamientos distintos. Si se mide el éxito de O1, O2 u O3 con esa métrica, no va a poder atribuirse ninguna mejora.</p>
+
+<h2><span class="num">3</span> El problema priorizado</h2>
+
+<div class="problem">
+  <p>Cuando un paciente no va a poder usar su turno, hoy no tiene cómo decirlo a tiempo: el único canal es un teléfono que la recepción no da abasto para atender y que una parte de los pacientes no va a usar. La clínica se entera al cierre del día, cuando la hora ya se perdió y no hay a quién ofrecérsela — aunque haya gente anotada esperándola.</p>
+</div>
+
+<table>
+  <caption>Evidencia que lo sostiene</caption>
+  <thead>
+    <tr><th></th><th>Cita</th><th>Fuente</th><th>Personas</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="tag">H2</span></td><td><q>La verdad es que la mitad de las llamadas no las puedo atender.</q></td><td>Marta Gómez, recepción</td><td>2 de 4</td></tr>
+    <tr><td><span class="tag">H2</span></td><td><q>Llamé tres veces, pero daba ocupado, y después ya no insistí.</q></td><td>Héctor Benítez, paciente</td><td>2 de 4</td></tr>
+    <tr><td><span class="tag">H3</span></td><td><q>Si tengo que cambiar o cancelar uno, lo voy postergando porque me da fiaca y ansiedad, y si pudiera hacerlo desde el celu sería genial.</q></td><td>Lucía Ferreyra, paciente</td><td>3 de 4</td></tr>
+    <tr><td><span class="tag">H1</span></td><td><q>Como faltaban menos de 24 horas, el sistema no me deja cancelar, el botón está apagado.</q></td><td>Marta Gómez, recepción</td><td>1 de 4</td></tr>
+    <tr><td><span class="tag">H7</span></td><td><q>Tenía gente esperando en el cuaderno y no llegué a llamar, porque en ese momento sonaba el teléfono y tenía el mostrador lleno.</q></td><td>Marta Gómez, recepción</td><td>1 de 4</td></tr>
+  </tbody>
+</table>
+
+<h4>Por qué este, y no «los pacientes se olvidan»</h4>
+<p>En cuatro entrevistas no apareció <b>ningún</b> caso de ausencia causada por olvido. El único paciente que faltó se acordó el día anterior y trató de avisar; la otra paciente no falta nunca porque se agenda sola. El cuello de botella no está en la memoria del paciente: está en que no hay por dónde avisar.</p>
+
+<h2><span class="num">4</span> Respuesta al pedido</h2>
+
+<blockquote>
+  <p><q>Necesitamos recordatorios por mensaje antes de fin de trimestre. Si puedo ir a Los Aromos con una fecha concreta, los retenemos. Lo demás lo podemos ir mejorando después.</q></p>
+  <p style="font-size:14px;color:var(--ink-3)">— Carla Ríos, responsable de Cuentas</p>
+</blockquote>
+
+<p><b>Sí a mandar un mensaje. No al recordatorio tal como está pedido.</b> La diferencia no es de forma: un recordatorio que solo avisa no habría evitado ninguno de los huecos que encontramos.</p>
+
+<ol class="reasons">
+  <li><b>La causa que el pedido asume no apareció.</b> El pedido se apoya en que la gente se olvida. Héctor <b>se acordó</b> —el día anterior— y aun así el turno quedó vacío, porque no pudo avisar. Un mensaje recordándole que tenía turno le habría dicho algo que ya sabía.</li>
+  <li><b>El canal barato no llega.</b> El mail es la opción económica porque la infraestructura ya existe. Pero de los dos pacientes, uno no lo abre y a la otra le sobra porque ya se agendó sola. Fallaría en los dos casos, por motivos opuestos.</li>
+  <li><b>Lo que el paciente pide es lo que se descartó.</b> <q>Si me hubiesen mandado un mensaje para avisar que no iba, lo hacía, yo no quiero que otro se quede sin turno.</q> No pide que le recuerden: pide poder responder. Eso es la HU-31, el link de cancelación, descartada en el sprint 2 a pedido de la misma persona que hoy pide recordatorios.</li>
+</ol>
+
+<h4>Qué llevar a Los Aromos, con fecha concreta</h4>
+<p>Un mensaje antes del turno <b>que incluya un modo de avisar que no se va a ir</b>. El mensaje y la vía de respuesta son una sola cosa, no dos entregas: mandar sin recibir cuesta lo mismo y no recupera ninguna hora.</p>
+<p>Y antes de eso, dos movimientos que no cuestan un centavo por envío:</p>
+<ul class="plain">
+  <li><b>Habilitar la anticipación por especialidad.</b> El parámetro ya existe; hoy es un solo valor por clínica. La decisión de no hacerlo se tomó porque nadie más lo había pedido. Ya son dos clínicas y dos especialidades.</li>
+  <li><b>Separar en el reporte al que avisó del que no vino</b> (BUG-57, hoy en prioridad baja). Sin eso no vamos a poder mostrarle a Los Aromos que algo mejoró.</li>
+</ul>
+<p><b>Lo que no haría:</b> comprometer la fecha de fin de trimestre para un recordatorio de una sola vía. Se puede cumplir, y no va a mover el número — y el número con el que se mediría, hoy, está contaminado.</p>
+
+<h2><span class="num">5</span> Qué validaría con personas reales</h2>
+
+<p class="note">Toda la evidencia de este proyecto es simulada. Estas siete validaciones son la condición para ejecutar cualquiera de las oportunidades.</p>
+
+<table>
+  <thead>
+    <tr><th>Qué validaría</th><th>Por qué</th><th>A quién</th><th>Cómo</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="stage">Cobertura y apertura del mail <span class="tag">PA-04</span></td>
+      <td>H5 dice que el canal no llega, y se apoya en dos pacientes. Si la cobertura real es alta, el mail vuelve a ser una opción barata.</td>
+      <td>Nico Ferrari; administrador de clínica</td>
+      <td>Consulta a la base y tasa de apertura de un trimestre</td>
+    </tr>
+    <tr>
+      <td class="stage">Cuántos de los 2.800 avisaron <span class="tag">PA-05</span></td>
+      <td>Es la cifra que sostiene todo el pedido y hoy mezcla tres comportamientos.</td>
+      <td>Vale Sosa; Nico Ferrari</td>
+      <td>Muestra de días contra registros de llamadas y notas de recepción</td>
+    </tr>
+    <tr>
+      <td class="stage">Si el cuaderno existe en otras clínicas <span class="tag">H7</span></td>
+      <td>Lo describió una sola persona y la profesional ni sabe que existe. Si es general, O2 tiene demanda asegurada.</td>
+      <td>Recepción de Plaza Norte y del Instituto Kinésico</td>
+      <td>Observación en el mostrador, media jornada, más entrevista corta</td>
+    </tr>
+    <tr>
+      <td class="stage">Si un paciente real usaría un link <span class="tag">O1</span></td>
+      <td>Lo que tenemos es una intención declarada y un intento de llamada, no una conducta frente a esa opción.</td>
+      <td>Pacientes reales de dos clínicas</td>
+      <td>Prototipo del mail con link, sobre turnos reales, cuatro semanas</td>
+    </tr>
+    <tr>
+      <td class="stage">Si la anticipación se relaciona con la ausencia <span class="tag">PA-10</span></td>
+      <td>O3 está priorizada segunda a partir de dos testimonios. Con los datos se confirma o se cae.</td>
+      <td>Nico Ferrari</td>
+      <td>Cruce de ausentismo contra días entre la fecha en que se dio el turno y la del turno</td>
+    </tr>
+    <tr>
+      <td class="stage">Qué pasa cuando llaman y no atienden <span class="tag">PA-12</span></td>
+      <td>Es el centro del problema priorizado y tenemos un solo caso.</td>
+      <td>Recepción de Los Aromos; dirección</td>
+      <td>Medición de llamadas perdidas en la central, una semana</td>
+    </tr>
+    <tr>
+      <td class="stage">Si los profesionales marcan Atendido <span class="tag">H9</span></td>
+      <td>El manual dice que pueden; la única profesional entrevistada no lo hace. Si es general, el ausentismo está inflado también por esta vía.</td>
+      <td>Profesionales de tres clínicas</td>
+      <td>Turnos marcados contra registros de atención, muestra de días</td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  Los hallazgos H1–H12 y sus citas completas están en <b>sintesis-rastreable.md</b>. Las cuatro transcripciones, en <b>investigacion/entrevistas/</b>. Qué produjo la IA en cada paso y qué se corrigió, en <b>registro-revision-ia.md</b>.
+</footer>
+
+</div>
+</body>
+</html>
